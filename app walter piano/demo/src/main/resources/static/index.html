@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Walter Piano Planner</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Planner operativo</p>
+        <h1>Walter Piano Planner</h1>
+        <p class="hero-text">
+          Una dashboard pulita per gestire pre-lancio, lancio, contenuti, ads e controllo risultati.
+          Ogni obiettivo puo essere spuntato, esteso con note e salvato per ritrovarlo sempre.
+        </p>
+      </div>
+      <div class="hero-panel">
+        <div class="stat-card">
+          <span>Avanzamento totale</span>
+          <strong id="global-progress">0%</strong>
+        </div>
+        <div class="stat-card">
+          <span>Obiettivi completati</span>
+          <strong id="completed-count">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Video salvati</span>
+          <strong id="saved-videos-count">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Area rapida</p>
+            <h2>Aggiungi un nuovo obiettivo</h2>
+          </div>
+          <button id="add-custom-goal" class="primary-button">Salva obiettivo</button>
+        </div>
+
+        <div class="goal-form">
+          <label>
+            Titolo obiettivo
+            <input id="custom-goal-title" type="text" placeholder="Es. Preparare teaser piano live">
+          </label>
+          <label>
+            Sezione
+            <select id="custom-goal-section"></select>
+          </label>
+          <label class="goal-form-wide">
+            Dettagli
+            <textarea id="custom-goal-details" rows="3" placeholder="Scrivi una breve descrizione o la micro-attivita da completare"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Accesso veloce</p>
+            <h2>Sezioni del piano</h2>
+          </div>
+          <nav class="section-nav" id="section-nav"></nav>
+        </div>
+      </section>
+
+      <section id="sections-root" class="sections-grid"></section>
+    </main>
+  </div>
+
+  <template id="section-template">
+    <article class="planner-card">
+      <div class="planner-card-header">
+        <div>
+          <p class="card-tag"></p>
+          <h3></h3>
+        </div>
+        <div class="progress-chip"></div>
+      </div>
+      <p class="section-description"></p>
+      <div class="checklist"></div>
+      <div class="video-area">
+        <div class="video-area-header">
+          <h4>Video e link salvati</h4>
+          <button class="secondary-button add-video-button" type="button">Aggiungi</button>
+        </div>
+        <div class="video-list empty-state"></div>
+      </div>
+      <label class="section-notes">
+        Note della sezione
+        <textarea rows="4" placeholder="Annota idee, feedback, timing o cose da ricordare"></textarea>
+      </label>
+    </article>
+  </template>
+
+  <template id="goal-template">
+    <label class="goal-item">
+      <input type="checkbox">
+      <span class="goal-copy">
+        <strong></strong>
+        <small></small>
+      </span>
+    </label>
+  </template>
+
+  <template id="video-template">
+    <div class="video-item">
+      <div class="video-item-copy">
+        <strong></strong>
+        <a target="_blank" rel="noreferrer"></a>
+      </div>
+      <button class="icon-button remove-video-button" type="button">Rimuovi</button>
+    </div>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>
